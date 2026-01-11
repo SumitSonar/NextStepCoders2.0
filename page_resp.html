@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NextStepCoders – Empowering Youth Minds</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+    body { background: #f9fafb; color: #1f2937; scroll-behavior: smooth; }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: #000000ee;
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      z-index: 1000;
+    }
+
+    .menu-toggle{
+      display:none;
+      font-size:26px;
+      color:#fff;
+      cursor:pointer;
+    }
+
+    nav h1 { color: #fefefe; font-weight: 700; }
+
+    nav ul { display: flex; list-style: none; gap: 25px; }
+
+    nav a {
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .program-link{
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    }
+
+    nav a:hover { color: #4f46e5; }
+
+    .btn {
+      background: #372fd7;
+      color: white !important;
+      padding: 10px 18px;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .btn:hover { background: ; transform: translateY(-2px); }
+
+    section { padding: 100px 60px; min-height: 100vh; }
+
+    /* HERO */
+    #home {
+      background: linear-gradient(135deg, #46a8e5, #780c88);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      flex-direction: column;
+      padding-top: 140px;
+    }
+
+    #home h2 { font-size: 48px; margin-bottom: 20px; animation: fadeIn 1.2s ease; }
+    #home p { max-width: 700px; font-size: 18px; margin-bottom: 30px; opacity: 0.95; }
+
+    /* ABOUT */
+    #about { background: white; }
+
+    .container { max-width: 1100px; margin: auto; }
+
+    h3 { font-size: 32px; margin-bottom: 20px; }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 1s;
+    }
+
+    .fade.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* PROGRAMS */
+    .programs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      transition: 0.4s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    footer {
+      background: #111827;
+      color: #9ca3af;
+      text-align: center;
+      padding: 30px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media(max-width: 768px) {
+      nav { padding: 12px 20px; }
+
+      section { padding: 90px 20px; }
+
+      #home h2 { font-size: 30px; }
+
+      /* Mobile menu */
+      nav ul{
+        position:absolute;
+        top:70px;
+        right:0;
+        background:#000000ee;
+        flex-direction:column;
+        width:220px;
+        padding:20px;
+        border-radius:0 0 0 12px;
+        display:none;
+      }
+
+      nav ul.show{
+        display:flex;
+      }
+
+      .menu-toggle{
+        display:block;
+      }
+
+      nav img{
+        height:45px !important;
+      }
+
+      h3, h2{
+        font-size:24px;
+      }
+
+      .programs{
+        grid-template-columns:1fr;
+      }
+
+      footer{
+        font-size:14px;
+        padding:20px;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <nav>
+    <div style="display:flex; align-items:center; gap:5px;">
+      <img src="LogoNSC1.png" alt="NextStepCoders Logo" style="height:80px; width:auto;" />
+      <h1>NextStepCoders</h1>
+    </div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#programs">Programs</a></li>
+      <li><a class="btn" target="_blank" href="https://docs.google.com/forms/d/e/1FAIpQLSeZd4pdxeZDnONVCzG0KHhsJpNykz-BKIY6VSup0L0c_3hDUg/viewform?usp=dialog">Enroll Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- LANDING PAGE -->
+  <section id="home">
+    <h2>Empowering Youth Minds for the Future of Technology</h2>
+    <p>NextStepCoders helps students master coding, AI, and modern development skills through structured programs and hands‑on projects.</p>
+    <a class="btn" target="_blank" href="https://docs.google.com/forms/d/e/1FAIpQLSeZd4pdxeZDnONVCzG0KHhsJpNykz-BKIY6VSup0L0c_3hDUg/viewform?usp=dialog">Start Learning</a>
+  </section>
+
+  <!-- ABOUT US -->
+  <section id="about">
+    <div class="container fade">
+      <h3>About Us</h3>
+      <p>
+        NextStepCoders is a technology education startup dedicated to preparing young minds for tomorrow’s digital world.
+        We focus on real‑world coding skills, mentorship, and career‑oriented learning paths.
+      </p>
+
+      <br/><br/>
+
+      <h2>Our Vision</h2>
+      <p>
+        At <strong>NextStepCoders</strong>, our vision is to develop in every learner the ability to think critically about
+        any given problem statement and design effective, practical solutions. Our goal is to help each
+        candidate be confident, competent, and professionally presented to meet the greater
+        challenges of modern technology.
+      </p>
+
+      <br/>
+
+      <h2>Our Mission</h2>
+      <p>
+        We want to develop curiosity and confidence in the next generation of technologists through
+        conceptual clarity and the practical application of knowledge. We aim to create purposeful
+        learning experiences in real‑time learning contexts that help students learn not only how to code,
+        but also how to communicate, collaborate, and create.
+      </p>
+      <p>
+        In our courses — <strong>Basic Python to Machine Learning</strong> — we hope individuals develop as
+        independent thinkers, real‑world problem solvers, with confidence and professionalism.
+      </p>
+
+      <br/>
+
+      <!-- <h2>About the Founder</h2>
+      <p>
+        <strong>Mr. Sumit Sonar</strong> — the visionary behind <strong>NextStepCoders</strong> — is a dedicated educator and
+        technology enthusiast with a passion for helping students step confidently into the world of
+        coding and data. With a degree in AIML and employment as a lecturer at a polytechnic college,
+        he exhibits a strong passion for teaching and innovation.
+      </p>
+      <p>
+        He is both a <strong>patent holder</strong> and part of a team that won <strong>AIR 20 in the ISRO Immersion Challenge 2024</strong>.
+        He has also twice been recognized as a <strong>Top Voice in AI and Data Science on LinkedIn</strong>.
+      </p> -->
+
+      <br/>
+
+      <h2>Contact Info</h2>
+      <ul style="margin-left:20px; line-height:2; list-style:none; padding:0;">
+        <li style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:18px;">📧</span>
+          <a href="mailto:nextstepcoders@gmail.com" style="text-decoration:none; color:#4f46e5; font-weight:500;">nextstepcoders@gmail.com</a>
+        </li>
+        <li style="display:flex; align-items:center; gap:10px; margin-top:8px;">
+          <span style="font-size:18px;">🔗</span>
+          <a href="https://www.linkedin.com/company/nextstepcoders/about/" target="_blank" style="text-decoration:none; color:#4f46e5; font-weight:500;">NextStepCoders on LinkedIn</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+<section id="programs">
+<div class="container fade">
+<h3>Programs We Offer</h3>
+<div class="programs">
+
+<a href="Broucher Python (NSC).pdf" download class="card program-link">
+Python
+</a>
+
+<a href="Broucher ML (NSC).pdf" download class="card program-link">
+Machine Learning & AI
+</a>
+
+<!-- 
+<a href="prospectus-career.pdf" download class="card program-link">
+Career Guidance & Mentorship
+</a> -->
+
+
+</div>
+</div>
+</section>
+
+  <footer>
+    © 2025 NextStepCoders. All rights reserved.
+  </footer>
+
+  <script>
+    function toggleMenu(){
+      document.querySelector('nav ul').classList.toggle('show');
+    }
+
+
+    // Scroll animation
+    const fades = document.querySelectorAll('.fade');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.3 });
+
+    fades.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
